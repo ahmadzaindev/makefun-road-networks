@@ -10,7 +10,7 @@ and a free answer when every node is already a hub.
 """
 
 import os
-from heapq import heappop, heappush
+from heapq import heapify, heappop, heappush
 
 INF = 1 << 62
 
@@ -40,7 +40,7 @@ def solve(data):
             if dist[h]:
                 dist[h] = 0
                 heap.append((0, h))
-        # heapify via sort-free build: hubs are few, pushes fine.
+        heapify(heap)  # all hubs start at 0: one linear build
         seen = [False] * n
         push, pop = heappush, heappop
         reachable = 0
